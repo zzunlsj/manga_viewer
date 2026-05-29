@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@layer base {
+  :root {
+    --bg-base: #0f0f0f;
+    --bg-surface: #1c1c1c;
+    --bg-elevated: #2a2a2a;
+    --bg-overlay: #333333;
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.65);
+    --text-tertiary: rgba(255, 255, 255, 0.40);
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-default: rgba(255, 255, 255, 0.15);
+    --accent: #4A9EFF;
+    --accent-hover: #6BB3FF;
+    --accent-muted: rgba(74, 158, 255, 0.2);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body, #root {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: 'Noto Sans KR', 'Pretendard', system-ui, sans-serif;
+    font-size: 13px;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  /* 스크롤바 스타일 */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.35);
+  }
+}
+
+@layer components {
+  .icon-btn {
+    @apply flex items-center justify-center w-7 h-7 rounded-md
+           text-[--text-secondary] transition-all duration-150
+           hover:bg-[--bg-overlay] hover:text-[--text-primary]
+           active:scale-95;
+  }
+
+  .toolbar-btn {
+    @apply flex items-center gap-1.5 h-7 px-3 rounded-md text-xs font-medium
+           transition-all duration-150 active:scale-95;
+  }
+
+  .toolbar-btn-default {
+    @apply toolbar-btn bg-[--bg-elevated] text-[--text-secondary]
+           hover:bg-[--bg-overlay] hover:text-[--text-primary];
+  }
+
+  .toolbar-btn-active {
+    @apply toolbar-btn bg-[--accent] text-white
+           hover:bg-[--accent-hover];
+  }
+
+  .panel {
+    @apply bg-[--bg-elevated] border border-[--border-default]
+           rounded-xl shadow-2xl;
+  }
+
+  .input-field {
+    @apply w-full h-8 px-3 text-sm rounded-lg outline-none;
+    background: var(--bg-base);
+    border: 1px solid var(--border-default);
+    color: var(--text-primary);
+  }
+  .input-field:focus {
+    border-color: var(--accent);
+  }
+}

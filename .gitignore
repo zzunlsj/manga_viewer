@@ -1,0 +1,12 @@
+node_modules/
+out/
+dist/
+.env
+*.local
+
+# 개발 로그
+*.log
+
+# OS 파일
+.DS_Store
+Thumbs.db
